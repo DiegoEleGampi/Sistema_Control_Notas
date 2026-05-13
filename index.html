@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Académco — Sistema de Control de Notas</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- ===================== PANTALLA DE LOGIN ===================== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-bg-pattern"></div>
+    <div class="login-container">
+      <div class="login-card glass-card">
+        <div class="login-brand">
+          <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <h1 class="brand-title">Académico</h1>
+          <p class="brand-subtitle">Sistema de Control de Notas</p>
+        </div>
+
+        <div id="loginAlert" class="alert-login d-none"></div>
+
+        <div class="login-form">
+          <div class="form-group-modern">
+            <label class="form-label-modern" for="loginUser">
+              <i class="bi bi-person-fill"></i> Usuario
+            </label>
+            <input
+              type="text"
+              id="loginUser"
+              class="input-modern"
+              placeholder="Ingresa tu usuario"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group-modern">
+            <label class="form-label-modern" for="loginPass">
+              <i class="bi bi-lock-fill"></i> Contraseña
+            </label>
+            <div class="input-password-wrap">
+              <input
+                type="password"
+                id="loginPass"
+                class="input-modern"
+                placeholder="Ingresa tu contraseña"
+                autocomplete="current-password"
+              />
+              <button type="button" id="togglePass" class="btn-eye" title="Mostrar/ocultar contraseña">
+                <i class="bi bi-eye-fill" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <button id="btnLogin" class="btn-login-main">
+            <span id="btnLoginText">Iniciar Sesión</span>
+            <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+          </button>
+
+          <p class="login-hint">
+            <i class="bi bi-info-circle"></i>
+            Credenciales: <strong>admin</strong> / <strong>1234</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SISTEMA PRINCIPAL ===================== -->
+  <div id="mainSystem" class="d-none main-layout">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon-sm">
+          <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <span class="brand-name">Académico</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">PRINCIPAL</p>
+        <a href="#" class="nav-item active" data-section="dashboard">
+          <i class="bi bi-grid-fill"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-section="registrar">
+          <i class="bi bi-person-plus-fill"></i>
+          <span>Registrar Estudiante</span>
+        </a>
+        <a href="#" class="nav-item" data-section="estudiantes">
+          <i class="bi bi-people-fill"></i>
+          <span>Estudiantes</span>
+        </a>
+        <a href="#" class="nav-item" data-section="buscar">
+          <i class="bi bi-search"></i>
+          <span>Buscar</span>
+        </a>
+        <p class="nav-section-label mt-3">REPORTES</p>
+        <a href="#" class="nav-item" data-section="reportes">
+          <i class="bi bi-bar-chart-fill"></i>
+          <span>Reportes</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btnDarkMode" class="btn-dark-toggle" title="Modo oscuro">
+          <i class="bi bi-moon-fill" id="darkIcon"></i>
+          <span id="darkLabel">Modo Oscuro</span>
+        </button>
+        <button id="btnLogout" class="btn-logout">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+      <!-- NAVBAR TOP -->
+      <header class="topbar">
+        <button id="sidebarToggle" class="sidebar-toggle-btn">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="user-avatar">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <span class="user-name">Administrador</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============= SECCIÓN: DASHBOARD ============= -->
+      <section id="sectionDashboard" class="content-section active-section">
+        <div class="section-header">
+          <h2 class="section-title">Panel General</h2>
+          <p class="section-desc">Resumen estadístico del sistema académico</p>
+        </div>
+
+        <!-- CARDS ESTADÍSTICAS -->
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-blue">
+              <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+              <div class="stat-info">
+                <p class="stat-label">Total Estudiantes</p>
+                <h3 class="stat-value" id="statTotal">0</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-green">
+              <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+              <div class="stat-info">
+                <p class="stat-label">Aprobados</p>
+                <h3 class="stat-value" id="statAprobados">0</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-red">
+              <div class="stat-icon"><i class="bi bi-x-circle-fill"></i></div>
+              <div class="stat-info">
+                <p class="stat-label">Desaprobados</p>
+                <h3 class="stat-value" id="statDesaprobados">0</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-gold">
+              <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="stat-info">
+                <p class="stat-label">Promedio General</p>
+                <h3 class="stat-value" id="statPromedio">—</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEJOR ALUMNO CARD -->
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <div class="info-card">
+              <div class="info-card-header">
+                <i class="bi bi-trophy-fill text-warning me-2"></i>
+                <span>Mejor Estudiante</span>
+              </div>
+              <div class="info-card-body" id="mejorAlumnoCard">
+                <p class="text-muted fst-italic">No hay estudiantes registrados.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="info-card">
+              <div class="info-card-header">
+                <i class="bi bi-pie-chart-fill text-primary me-2"></i>
+                <span>Distribución de Clasificaciones</span>
+              </div>
+              <div class="info-card-body" id="distribucionCard">
+                <p class="text-muted fst-italic">No hay datos disponibles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= SECCIÓN: REGISTRAR ============= -->
+      <section id="sectionRegistrar" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Registrar Estudiante</h2>
+          <p class="section-desc">Complete el formulario para agregar un nuevo estudiante</p>
+        </div>
+
+        <div class="form-card">
+          <div id="formAlert" class="d-none mb-3"></div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label-field" for="fCodigo">Código de Estudiante *</label>
+              <input type="text" id="fCodigo" class="field-input" placeholder="Ej: EST001" maxlength="10" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-field" for="fNombre">Nombre Completo *</label>
+              <input type="text" id="fNombre" class="field-input" placeholder="Apellidos y nombres" maxlength="60" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-field" for="fCurso">Curso *</label>
+              <select id="fCurso" class="field-input">
+                <option value="">— Seleccionar curso —</option>
+                <option value="Matemáticas">Matemáticas</option>
+                <option value="Lenguaje">Lenguaje</option>
+                <option value="Ciencias">Ciencias</option>
+                <option value="Historia">Historia</option>
+                <option value="Inglés">Inglés</option>
+                <option value="Informática">Informática</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="notes-section mt-3">
+            <h6 class="notes-title"><i class="bi bi-pencil-fill me-2"></i>Notas (escala 0 – 20)</h6>
+            <div class="row g-3">
+              <div class="col-6 col-md-3">
+                <label class="form-label-field" for="fN1">Nota 1 *</label>
+                <input type="number" id="fN1" class="field-input" placeholder="0-20" min="0" max="20" step="0.5" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label-field" for="fN2">Nota 2 *</label>
+                <input type="number" id="fN2" class="field-input" placeholder="0-20" min="0" max="20" step="0.5" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label-field" for="fN3">Nota 3 *</label>
+                <input type="number" id="fN3" class="field-input" placeholder="0-20" min="0" max="20" step="0.5" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label-field" for="fN4">Nota 4 *</label>
+                <input type="number" id="fN4" class="field-input" placeholder="0-20" min="0" max="20" step="0.5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions mt-4">
+            <button id="btnRegistrar" class="btn-primary-main">
+              <i class="bi bi-person-plus-fill me-2"></i>Registrar Estudiante
+            </button>
+            <button id="btnLimpiar" class="btn-secondary-main ms-2">
+              <i class="bi bi-arrow-counterclockwise me-2"></i>Limpiar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= SECCIÓN: ESTUDIANTES ============= -->
+      <section id="sectionEstudiantes" class="content-section">
+        <div class="section-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <h2 class="section-title">Lista de Estudiantes</h2>
+            <p class="section-desc">Todos los estudiantes registrados en el sistema</p>
+          </div>
+          <div class="d-flex gap-2">
+            <input type="text" id="quickSearch" class="field-input" placeholder="Buscar rápido..." style="width:200px" />
+            <button id="btnExportCSV" class="btn-secondary-main">
+              <i class="bi bi-download me-1"></i> Exportar
+            </button>
+          </div>
+        </div>
+
+        <div class="table-card mt-3">
+          <div class="table-responsive">
+            <table class="tabla-moderna" id="tablaEstudiantes">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Nombre</th>
+                  <th>Curso</th>
+                  <th>N1</th>
+                  <th>N2</th>
+                  <th>N3</th>
+                  <th>N4</th>
+                  <th>Promedio</th>
+                  <th>Estado</th>
+                  <th>Clasificación</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaBody">
+                <tr id="emptyRow">
+                  <td colspan="11" class="text-center py-4 text-muted fst-italic">
+                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                    No hay estudiantes registrados
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= SECCIÓN: BUSCAR ============= -->
+      <section id="sectionBuscar" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Buscar Estudiante</h2>
+          <p class="section-desc">Localiza un estudiante por código o nombre</p>
+        </div>
+
+        <div class="form-card">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-5">
+              <label class="form-label-field" for="buscarInput">Código o Nombre</label>
+              <input type="text" id="buscarInput" class="field-input" placeholder="Escribe para buscar..." />
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label-field" for="buscarCurso">Filtrar por Curso</label>
+              <select id="buscarCurso" class="field-input">
+                <option value="">Todos los cursos</option>
+                <option value="Matemáticas">Matemáticas</option>
+                <option value="Lenguaje">Lenguaje</option>
+                <option value="Ciencias">Ciencias</option>
+                <option value="Historia">Historia</option>
+                <option value="Inglés">Inglés</option>
+                <option value="Informática">Informática</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-2">
+              <button id="btnBuscar" class="btn-primary-main w-100">
+                <i class="bi bi-search me-2"></i>Buscar
+              </button>
+            </div>
+            <div class="col-12 col-md-2">
+              <button id="btnLimpiarBusqueda" class="btn-secondary-main w-100">
+                <i class="bi bi-x-lg me-2"></i>Limpiar
+              </button>
+            </div>
+          </div>
+
+          <div id="buscarResultados" class="mt-4"></div>
+        </div>
+      </section>
+
+      <!-- ============= SECCIÓN: REPORTES ============= -->
+      <section id="sectionReportes" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Reportes Académicos</h2>
+          <p class="section-desc">Análisis completo del rendimiento estudiantil</p>
+        </div>
+
+        <div class="row g-4" id="reportesContent">
+          <div class="col-12 text-center text-muted py-5">
+            <i class="bi bi-bar-chart-line fs-1 d-block mb-3 opacity-50"></i>
+            <p>No hay datos suficientes para generar reportes.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======= MODAL EDITAR ESTUDIANTE ======= -->
+  <div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-moderna">
+        <div class="modal-header modal-header-custom">
+          <h5 class="modal-title">
+            <i class="bi bi-pencil-square me-2"></i>Editar Estudiante
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="editAlert" class="d-none mb-3"></div>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label-field">Código</label>
+              <input type="text" id="eCodigo" class="field-input" disabled />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-field">Nombre Completo *</label>
+              <input type="text" id="eNombre" class="field-input" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-field">Curso *</label>
+              <select id="eCurso" class="field-input">
+                <option value="Matemáticas">Matemáticas</option>
+                <option value="Lenguaje">Lenguaje</option>
+                <option value="Ciencias">Ciencias</option>
+                <option value="Historia">Historia</option>
+                <option value="Inglés">Inglés</option>
+                <option value="Informática">Informática</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+              </select>
+            </div>
+          </div>
+          <div class="notes-section mt-3">
+            <h6 class="notes-title">Notas</h6>
+            <div class="row g-3">
+              <div class="col-6 col-md-3">
+                <label class="form-label-field">Nota 1 *</label>
+                <input type="number" id="eN1" class="field-input" min="0" max="20" step="0.5" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label-field">Nota 2 *</label>
+                <input type="number" id="eN2" class="field-input" min="0" max="20" step="0.5" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label-field">Nota 3 *</label>
+                <input type="number" id="eN3" class="field-input" min="0" max="20" step="0.5" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label-field">Nota 4 *</label>
+                <input type="number" id="eN4" class="field-input" min="0" max="20" step="0.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer modal-footer-custom">
+          <button type="button" class="btn-secondary-main" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnGuardarEdicion" class="btn-primary-main">
+            <i class="bi bi-check-circle-fill me-2"></i>Guardar Cambios
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= TOAST NOTIFICACIONES ======= -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="toastMsg" class="toast align-items-center border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Scripts propios (orden importa) -->
+  <script src="js/calculos.js"></script>
+  <script src="js/estudiantes.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
